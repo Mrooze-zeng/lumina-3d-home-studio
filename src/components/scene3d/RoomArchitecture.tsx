@@ -216,6 +216,7 @@ interface RoomArchitectureProps {
 
 export const RoomArchitecture: React.FC<RoomArchitectureProps> = ({ onFloorClick }) => {
   const scene = useDesignStore((s) => s.scene);
+  const viewMode = useDesignStore((s) => s.viewMode);
 
   const floorMeta = FLOOR_MATERIALS[scene.floorMaterial];
   const wallMeta = WALL_MATERIALS[scene.wallMaterial];
@@ -282,15 +283,19 @@ export const RoomArchitecture: React.FC<RoomArchitectureProps> = ({ onFloorClick
         <meshStandardMaterial color="#161d2b" roughness={0.95} metalness={0.05} />
       </mesh>
 
-      {/* Ceiling Slab (visible in 360 tour or when toggled on; BackSide allows looking in from top) */}
-      {scene.lighting.showCeiling && (
-        <mesh position={[bounds.cx, scene.ceilingHeight + 0.04, bounds.cz]}>
-          <boxGeometry args={[bounds.width, 0.08, bounds.depth]} />
+      {/* Ceiling: hidden in 3D orbit by default so interior layout is clearly visible;
+          automatically shown in 360° interior tour (facing downward only) */}
+      {(viewMode === '3d_tour360' || scene.lighting.showCeiling) && (
+        <mesh
+          position={[bounds.cx, scene.ceilingHeight, bounds.cz]}
+          rotation={[Math.PI / 2, 0, 0]}
+        >
+          <planeGeometry args={[bounds.width, bounds.depth]} />
           <meshStandardMaterial
             color="#f5f3ef"
             roughness={0.9}
             metalness={0.02}
-            side={THREE.DoubleSide}
+            side={THREE.FrontSide}
           />
         </mesh>
       )}

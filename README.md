@@ -1,5 +1,9 @@
 # Lumina 3D Studio — 多平台高仿真 3D 装修设计 App
 
+> **在线预览（GitHub Pages / 多平台 PWA）**：[https://mrooze-zeng.github.io/lumina-3d-home-studio/](https://mrooze-zeng.github.io/lumina-3d-home-studio/)  
+> **GitHub 仓库**：[https://github.com/Mrooze-zeng/lumina-3d-home-studio](https://github.com/Mrooze-zeng/lumina-3d-home-studio)  
+> 支持 Windows / macOS / Android / iOS 浏览器直接打开体验，并可点击「添加到主屏幕 / 安装应用」作为离线 PWA 使用。
+
 基于 **React + TypeScript + Three.js (React Three Fiber) + Vite PWA + Tauri v2** 构建的零服务端（Local-First）室内装修设计应用，支持一套代码同时发布 **Web PWA / Windows / macOS / Android / iOS**。
 
 ## 核心功能

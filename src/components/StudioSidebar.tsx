@@ -378,7 +378,7 @@ export const StudioSidebar: React.FC<{ onCloseMobile?: () => void }> = ({
 
             {/* Show Ceiling Toggle */}
             <div className="flex items-center justify-between bg-surface-800/80 rounded-xl p-3">
-              <span className="text-xs font-medium text-slate-200">显示天花板顶面</span>
+              <span className="text-xs font-medium text-slate-200">3D 视图仰视显示天花板</span>
               <button
                 onClick={() =>
                   updateLighting({ showCeiling: !scene.lighting.showCeiling })
